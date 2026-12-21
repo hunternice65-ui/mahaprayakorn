@@ -13,3 +13,22 @@
   font-size: 2rem;
   line-height: 1.2;
 }
+
+
+/* Supabase member authentication */
+.auth-section{max-width:900px}
+.auth-panel{max-width:620px;margin:auto;padding:30px;background:var(--panel);border:1px solid var(--line)}
+.auth-tabs{display:flex;gap:10px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.auth-tab{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 18px;font:14px var(--sans);cursor:pointer}
+.auth-tab.active{color:var(--gold2);border-bottom-color:var(--gold)}
+.auth-form{display:grid;gap:16px}
+.auth-form label{display:grid;gap:7px;color:var(--gold2);font-size:13px}
+.auth-form .primary-button{margin-top:5px}
+.auth-reset{padding:12px 0 0}
+.auth-status{color:var(--gold);font-size:12px;letter-spacing:1px}
+.auth-panel h3{font:500 22px var(--serif);margin:5px 0}
+.auth-muted,.auth-footnote{font-size:12px;color:var(--muted)}
+.auth-message{min-height:24px;margin:12px 0 0;color:var(--gold2);font-size:13px}
+.auth-message.error{color:#ffaaa0}
+.auth-footnote{border-top:1px solid var(--line);padding-top:14px;margin:16px 0 0}
+@media(max-width:560px){.auth-panel{padding:20px}}
