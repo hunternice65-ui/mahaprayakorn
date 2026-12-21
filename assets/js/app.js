@@ -1,4 +1,4 @@
-import { validateBirthInput, buildPalaceFramework } from "../../engines/ziwei-engine.js";
+import { validateBirthInput, calculateZiWeiFoundation } from "../../engines/ziwei-engine.js";
 import { RULESET } from "../../engines/ruleset.js";
 
 const form = document.querySelector("#birth-form");
@@ -14,29 +14,43 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  const profile = {
-    displayName: data.displayName.trim() || "เจ้าของดวง",
-    birthDate: data.birthDate,
-    birthTime: data.birthTime,
-    birthPlace: data.birthPlace.trim(),
-    country: data.country,
-    birthSex: data.birthSex,
-    timeAccuracy: data.timeAccuracy
-  };
+  let chart;
+  try {
+    chart = calculateZiWeiFoundation(data);
+  } catch (error) {
+    alert(`ไม่สามารถคำนวณผังดวงได้: ${error.message}`);
+    return;
+  }
 
-  document.querySelector("#result-title").textContent = `ผังดวงเบื้องต้นของ ${profile.displayName}`;
+  if (!chart.ok) {
+    alert(chart.errors.join("\n"));
+    return;
+  }
+
+  const displayName = data.displayName.trim() || "เจ้าของดวง";
+  document.querySelector("#result-title").textContent = `ผังดวงเบื้องต้นของ ${displayName}`;
   document.querySelector("#result-meta").textContent =
-    `${profile.birthDate} · ${profile.birthTime} · ${profile.birthPlace} · Ruleset ${RULESET.version}`;
+    `${data.birthDate} · ${data.birthTime} · ${data.birthPlace} · Ruleset ${RULESET.version}`;
+
+  document.querySelector("#lunar-summary").textContent =
+    `ปฏิทินจีน: ${chart.lunar.year ?? "ไม่ระบุ"} · ${chart.lunar.monthLabel} · วันที่ ${chart.lunar.day}${chart.lunar.isLeapMonth ? " (เดือนอธิกมาส)" : ""}`;
+  document.querySelector("#hour-summary").textContent =
+    `ยามเกิด: ${chart.hour.label} · 命宮: ${chart.positions.mingBranch} · 身宮: ${chart.positions.bodyBranch}`;
+  document.querySelector("#calculation-limitations").textContent =
+    chart.limitations.join(" ");
 
   palaceGrid.replaceChildren();
-  for (const palace of buildPalaceFramework()) {
+  for (const palace of chart.palaces) {
     const card = document.createElement("article");
     card.className = "palace";
     const title = document.createElement("b");
     title.textContent = palace.name;
+    const branch = document.createElement("strong");
+    branch.className = "palace-branch";
+    branch.textContent = palace.branch;
     const note = document.createElement("small");
     note.textContent = palace.status;
-    card.append(title, note);
+    card.append(title, branch, note);
     palaceGrid.append(card);
   }
 
