@@ -10,7 +10,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark">☯</span><span><b>มหาพยากรณ์</b><small>CHINESE DESTINY MASTER</small></span></a>
-    <nav><a href="#ศาสตร์">ศาสตร์พยากรณ์</a><a href="#ผูกดวง">ผูกดวง</a><a href="#หลักการ">หลักการคำนวณ</a></nav>
+    <nav><a href="#ศาสตร์">ศาสตร์พยากรณ์</a><a href="#ผูกดวง">ผูกดวง</a><a href="#หลักการ">หลักการคำนวณ</a><a href="#บัญชี">บัญชีผู้ใช้</a></nav>
   </header>
 
   <main>
@@ -25,6 +25,34 @@
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
         <div class="sun">☯</div><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span>
         <span class="star s4">✧</span><span class="star s5">✦</span><span class="star s6">✧</span>
+      </div>
+    </section>
+
+    <section class="section auth-section" id="บัญชี">
+      <div class="section-heading"><p class="eyebrow">MEMBER ACCOUNT</p><h2>บัญชีผู้ใช้มหาพยากรณ์</h2><p>สมัครสมาชิกหรือเข้าสู่ระบบ เพื่อเตรียมใช้บริการรายงานและบันทึกข้อมูลดวงในขั้นถัดไป</p></div>
+      <div class="auth-panel">
+        <div id="auth-signed-out">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="auth-login-tab">เข้าสู่ระบบ</button>
+            <button type="button" class="auth-tab" id="auth-signup-tab">สมัครสมาชิก</button>
+          </div>
+          <form id="auth-form" class="auth-form">
+            <label id="auth-name-wrap" class="hidden">ชื่อที่ใช้แสดง<input id="auth-name" type="text" maxlength="80" autocomplete="name" placeholder="ชื่อของคุณ"></label>
+            <label>อีเมล<input id="auth-email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+            <label>รหัสผ่าน<input id="auth-password" type="password" required minlength="8" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร"></label>
+            <button class="primary-button" id="auth-submit" type="submit">เข้าสู่ระบบ <span>→</span></button>
+          </form>
+          <button type="button" id="auth-reset" class="text-button auth-reset">ลืมรหัสผ่าน?</button>
+        </div>
+        <div id="auth-signed-in" class="hidden">
+          <p class="auth-status">เข้าสู่ระบบแล้ว</p>
+          <h3 id="auth-user-name"></h3>
+          <p id="auth-user-email" class="auth-muted"></p>
+          <p class="auth-muted">บัญชีพร้อมใช้งาน ขั้นต่อไปจะเชื่อมข้อมูลโปรไฟล์และประวัติผูกดวงตามสิทธิ์ของสมาชิก</p>
+          <button type="button" id="auth-logout" class="secondary-button">ออกจากระบบ</button>
+        </div>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+        <p class="auth-footnote">ระบบบัญชีใช้ Supabase Authentication ขณะนี้ยังไม่ส่งข้อมูลวันเวลาเกิดไปจัดเก็บบนระบบคลาวด์</p>
       </div>
     </section>
 
@@ -79,6 +107,6 @@
     </section>
   </main>
   <footer><span>มหาพยากรณ์ · Chinese Destiny Master</span><span>Calculation Engine v0.2.0 · No AI</span></footer>
-  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/app.js"></script>\n  <script type="module" src="assets/js/auth.js"></script>
 </body>
 </html>
