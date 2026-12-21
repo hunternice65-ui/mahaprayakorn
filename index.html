@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>มหาพยากรณ์ | Chinese Destiny Master</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">☯</span><span><b>มหาพยากรณ์</b><small>CHINESE DESTINY MASTER</small></span></a>
+    <nav><a href="#ศาสตร์">ศาสตร์พยากรณ์</a><a href="#ผูกดวง">ผูกดวง</a><a href="#หลักการ">หลักการคำนวณ</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ANCIENT WISDOM · SYSTEMATIC CALCULATION</p>
+        <h1>อ่านชะตาชีวิต<br><em>ด้วยหลักวิชา</em></h1>
+        <p class="lead">แพลตฟอร์มศึกษาศาสตร์พยากรณ์จีน คำนวณตามกฎที่ตรวจสอบได้ ไม่ใช้ AI สร้างคำทำนาย</p>
+        <a class="primary-link" href="#ผูกดวง">เริ่มผูกดวง <span>↗</span></a>
+      </div>
+      <div class="celestial" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="sun">☯</div><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span>
+        <span class="star s4">✧</span><span class="star s5">✦</span><span class="star s6">✧</span>
+      </div>
+    </section>
+
+    <section class="section" id="ศาสตร์">
+      <div class="section-heading"><p class="eyebrow">THE FOUR PILLARS OF KNOWLEDGE</p><h2>ศาสตร์ที่รองรับในแพลตฟอร์ม</h2><p>เริ่มพัฒนาจื่อเวยโต้วซู่เป็นแกนหลัก และเตรียมโครงสร้างสำหรับศาสตร์อื่น</p></div>
+      <div class="discipline-grid">
+        <article class="discipline active"><span>紫微斗數</span><h3>จื่อเวยโต้วซู่</h3><p>ผัง 12 ภพ ดาวหลัก ดาวประกอบ และวัฏจักรชีวิต</p><small>PHASE 1 · CORE ENGINE</small></article>
+        <article class="discipline"><span>八字</span><h3>โป๊ยหยี่สี่เถียว</h3><p>เสาหลักทั้งสี่ ธาตุทั้งห้า และดวงจร</p><small>PLANNED</small></article>
+        <article class="discipline"><span>奇門遁甲</span><h3>ฉีเหมินตุ้นเจี่ย</h3><p>เก้าวัง ประตู ดาว เทพ และการเลือกเวลา</p><small>PLANNED</small></article>
+        <article class="discipline"><span>風水</span><h3>ฮวงจุ้ย</h3><p>ทิศทาง อาคาร ภูมิประเทศ และสภาพแวดล้อม</p><small>PLANNED</small></article>
+      </div>
+    </section>
+
+    <section class="section form-section" id="ผูกดวง">
+      <div class="section-heading"><p class="eyebrow">PERSONAL NATAL CHART</p><h2>ข้อมูลสำหรับผูกดวง</h2><p>กรอกข้อมูลให้ตรงกับสูติบัตรหรือหลักฐานเวลาเกิดมากที่สุด</p></div>
+      <form id="birth-form" class="birth-form">
+        <label>ชื่อเรียก (ไม่บังคับ)<input name="displayName" maxlength="80" placeholder="ชื่อเจ้าของดวง"></label>
+        <div class="form-row">
+          <label>วันเกิด<input name="birthDate" type="date" required min="1900-01-01" max="2100-12-31"></label>
+          <label>เวลาเกิด<input name="birthTime" type="time" required></label>
+        </div>
+        <div class="form-row">
+          <label>เมือง / จังหวัดเกิด<input name="birthPlace" maxlength="120" placeholder="เช่น พิษณุโลก" required></label>
+          <label>ประเทศ<select name="country"><option value="TH">ประเทศไทย</option><option value="CN">จีน</option><option value="TW">ไต้หวัน</option><option value="HK">ฮ่องกง</option><option value="OTHER">ประเทศอื่น</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>เพศตามหลักเกณฑ์สำนักที่เลือก
+            <select name="birthSex" required><option value="">เลือกข้อมูล</option><option value="male">ชาย</option><option value="female">หญิง</option><option value="unknown">ไม่ระบุ / ยังไม่ทราบหลักเกณฑ์</option></select>
+          </label>
+          <label>ความแม่นยำของเวลาเกิด<select name="timeAccuracy"><option value="exact">แน่นอน</option><option value="approx">ประมาณการ</option><option value="unknown">ไม่ทราบแน่ชัด</option></select></label>
+        </div>
+        <p class="form-note">ข้อมูลนี้ใช้เป็นข้อมูลตั้งต้นในเครื่องของคุณเท่านั้น รุ่นทดลองนี้ยังไม่ส่งข้อมูลไปยังเซิร์ฟเวอร์</p>
+        <button class="primary-button" type="submit">สร้างรายงานเบื้องต้น <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="section results hidden" id="results" aria-live="polite">
+      <div class="section-heading"><p class="eyebrow">CALCULATION PREVIEW</p><h2 id="result-title">ผังดวงเบื้องต้น</h2><p id="result-meta"></p></div>
+      <div class="notice"><b>สถานะเครื่องคำนวณรุ่นแรก</b><p>ระบบรับและตรวจสอบข้อมูลเกิด พร้อมจัดเตรียมโครงผัง 12 ภพแล้ว การวางดาวและการแปลงปฏิทินจีนจะยังไม่แสดงเป็นผลจริงจนกว่าจะยืนยันกฎของสำนักและชุดข้อมูลอ้างอิง จึงไม่สร้างตำแหน่งดาวหรือคำทำนายขึ้นเอง</p></div>
+      <div id="palace-grid" class="palace-grid"></div>
+      <div class="report-actions"><button id="print-report" class="secondary-button" type="button">พิมพ์ / บันทึก PDF</button><button id="clear-data" class="text-button" type="button">ล้างข้อมูลจากหน้าจอ</button></div>
+    </section>
+
+    <section class="section principles" id="หลักการ">
+      <div class="section-heading"><p class="eyebrow">TRANSPARENT RULES</p><h2>หลักการของระบบ</h2></div>
+      <div class="principle-list">
+        <p><b>01</b><span><strong>คำนวณก่อนตีความ</strong><small>แยกผลทางคณิตศาสตร์ออกจากคำอธิบายตามตำรา</small></span></p>
+        <p><b>02</b><span><strong>ระบุสำนักและเวอร์ชันกฎ</strong><small>ทุกผลลัพธ์ต้องตรวจสอบย้อนกลับได้</small></span></p>
+        <p><b>03</b><span><strong>ไม่เติมข้อมูลที่ไม่มีหลักฐาน</strong><small>หากข้อมูลไม่พอ ระบบจะแจ้งข้อจำกัดแทนการเดา</small></span></p>
+      </div>
+    </section>
+  </main>
+  <footer><span>มหาพยากรณ์ · Chinese Destiny Master</span><span>Prototype v0.1.0 · No AI</span></footer>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
